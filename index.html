@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sparkle Sisters Cleaning Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #f72585;
+    --pink-mid: #e91e8c;
+    --pink-pale: #fff0f7;
+    --pink-soft: #ffd6ea;
+    --navy: #132250;
+    --navy-mid: #1e3275;
+    --white: #ffffff;
+    --off: #fdf8fb;
+    --muted: #7a7a8a;
+    --border: #f0e0ea;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    height: 70px;
+    box-shadow: 0 2px 16px rgba(247,37,133,0.06);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-brand img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--pink-soft);
+  }
+
+  .nav-brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+
+  .nav-brand-text span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--pink); }
+
+  .nav-book {
+    background: var(--pink);
+    color: var(--white) !important;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-book:hover { background: var(--navy) !important; transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 110px 6vw 100px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(247,37,133,0.18) 0%, transparent 65%);
+    top: -160px;
+    right: -160px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(247,37,133,0.1) 0%, transparent 65%);
+    bottom: -80px;
+    left: -60px;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(247,37,133,0.18);
+    border: 1px solid rgba(247,37,133,0.35);
+    color: var(--pink-soft);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 4px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.62);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 38px;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-pink {
+    background: var(--pink);
+    color: var(--white);
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-pink:hover { background: #d4186c; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: var(--white);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 90px 6vw; }
+
+  .sec-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+
+  .sec-sub {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  /* SERVICES */
+  #services { background: var(--off); }
+
+  .services-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .svc-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 28px;
+    position: relative;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    overflow: hidden;
+  }
+
+  .svc-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--pink);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: left;
+  }
+
+  .svc-card:hover {
+    border-color: var(--pink-soft);
+    box-shadow: 0 12px 40px rgba(247,37,133,0.10);
+    transform: translateY(-4px);
+  }
+
+  .svc-card:hover::after { transform: scaleX(1); }
+
+  .svc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--pink-soft);
+    line-height: 1;
+    margin-bottom: 18px;
+    display: block;
+  }
+
+  .svc-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .svc-card p {
+    color: var(--muted);
+    font-size: 0.87rem;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .svc-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink);
+    background: var(--pink-pale);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  /* WHY US */
+  #why { background: var(--white); }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .why-card {
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .why-card:hover {
+    border-color: var(--pink-soft);
+    box-shadow: 0 6px 24px rgba(247,37,133,0.08);
+  }
+
+  .why-icon {
+    width: 38px;
+    height: 38px;
+    background: var(--pink-pale);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+  }
+
+  .why-card h4 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .why-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* AREAS */
+  #areas { background: var(--off); }
+
+  .areas-inner { text-align: center; }
+  .areas-inner .sec-sub { margin: 0 auto 48px; }
+
+  .areas-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .area-pill {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 30px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .area-pill:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(247,37,133,0.22);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(247,37,133,0.15) 0%, transparent 65%);
+    top: -200px;
+    left: -100px;
+  }
+
+  .contact-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .contact-inner .sec-label { color: var(--pink-soft); }
+  .contact-inner .sec-title { color: var(--white); }
+  .contact-inner .sec-sub { color: rgba(255,255,255,0.55); margin: 0 auto 48px; }
+
+  .contact-cards {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 22px 28px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    min-width: 160px;
+  }
+
+  .contact-card:hover {
+    background: rgba(247,37,133,0.18);
+    border-color: rgba(247,37,133,0.4);
+    transform: translateY(-3px);
+  }
+
+  .contact-card-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 6px;
+  }
+
+  .contact-card-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--pink);
+    color: var(--white);
+    text-decoration: none;
+    padding: 15px 36px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+
+  .wa-btn:hover { background: #d4186c; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #0c1835;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 6vw;
+    font-size: 0.82rem;
+  }
+
+  footer strong { color: rgba(255,255,255,0.75); }
+  footer a { color: var(--pink); text-decoration: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-layout { grid-template-columns: 1fr; gap: 40px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .contact-cards { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="home">
+  <a class="nav-brand" href="#home">
+    <img src="sparklesisterslogo.jpeg" alt="Sparkle Sisters">
+    <div class="nav-brand-text">
+      Sparkle Sisters
+      <span>Cleaning Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#areas">Areas</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Nairobi Home Services</span>
+    <h1>Your home, <em>spotless.</em><br>Your errands, handled.</h1>
+    <p>Professional cleaning, market errands, and beautiful surprise setups. Sparkle Sisters takes care of everything so you do not have to.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/254780823800" target="_blank" class="btn-pink">WhatsApp Us</a>
+      <a href="#services" class="btn-ghost">See Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Services</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">NBO</div>
+        <div class="stat-label">Nairobi Wide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-head">
+    <div>
+      <div class="sec-label">What We Offer</div>
+      <h2 class="sec-title">Our Services</h2>
+      <p class="sec-sub">From a deep clean to a balloon setup, we handle every job with professionalism and care.</p>
+    </div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card">
+      <span class="svc-num">01</span>
+      <h3>Cleaning Services</h3>
+      <p>Thorough, professional cleaning for homes and apartments. We cover every corner including kitchens, bathrooms, and living areas.</p>
+      <span class="svc-tag">Residential</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-num">02</span>
+      <h3>Running Errands</h3>
+      <p>Supermarket runs and market grocery errands from Marikiti, Muthurwa, or any other preferred market across Nairobi.</p>
+      <span class="svc-tag">Errands</span>
+    </div>
+    <div class="svc-card">
+      <span class="svc-num">03</span>
+      <h3>Surprise Setups</h3>
+      <p>Balloon decor and beautifully curated surprise setups for birthdays, anniversaries, proposals, and any special occasion.</p>
+      <span class="svc-tag">Decor</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-layout">
+    <div>
+      <div class="sec-label">Why Choose Us</div>
+      <h2 class="sec-title">Done right,<br>every single time</h2>
+      <p class="sec-sub">We combine reliability with a genuine personal touch. When Sparkle Sisters show up, the job gets done properly.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">✅</div>
+        <h4>Trustworthy Team</h4>
+        <p>Vetted, trained professionals who treat your home with respect.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⏱</div>
+        <h4>Always On Time</h4>
+        <p>We show up when we say we will, ready to deliver results.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💰</div>
+        <h4>Fair Pricing</h4>
+        <p>Quality service at honest rates. No hidden costs or surprises.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💬</div>
+        <h4>Always Reachable</h4>
+        <p>Call or WhatsApp us anytime. We respond fast and keep you updated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="areas-inner">
+    <div class="sec-label">Where We Operate</div>
+    <h2 class="sec-title">Areas We Serve</h2>
+    <p class="sec-sub">We operate across Nairobi. Not on the list? Reach out and we will do our best to come to you.</p>
+    <div class="areas-grid">
+      <div class="area-pill">Nairobi CBD</div>
+      <div class="area-pill">Westlands</div>
+      <div class="area-pill">Kilimani</div>
+      <div class="area-pill">Ngara</div>
+      <div class="area-pill">South B</div>
+      <div class="area-pill">South C</div>
+      <div class="area-pill">Kileleshwa</div>
+      <div class="area-pill">Lavington</div>
+      <div class="area-pill">Ruiru</div>
+      <div class="area-pill">Parklands</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-label">Get In Touch</div>
+    <h2 class="sec-title">Ready to book?</h2>
+    <p class="sec-sub">Call or WhatsApp us today and we will sort you out. Quick response guaranteed.</p>
+    <div class="contact-cards">
+      <a href="tel:+254780823800" class="contact-card">
+        <div class="contact-card-label">Call Us</div>
+        <div class="contact-card-val">+254 780 823 800</div>
+      </a>
+      <a href="https://www.tiktok.com/@sparklesisters.co?_r=1&_t=ZS-963L1jmO6pl" target="_blank" class="contact-card">
+        <div class="contact-card-label">TikTok</div>
+        <div class="contact-card-val">@SparkleSisters.co</div>
+      </a>
+    </div>
+    <a href="https://wa.me/254780823800" target="_blank" class="wa-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Us Now
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:6px;"><strong>Sparkle Sisters Cleaning Services</strong></p>
+  <p>Nairobi, Kenya &nbsp;|&nbsp; <a href="tel:+254780823800">+254 780 823 800</a> &nbsp;|&nbsp; TikTok: <a href="https://www.tiktok.com/@sparklesissters.co" target="_blank">@SparkleSisters.co</a></p>
+  <p style="margin-top:10px;">&copy; 2025 Sparkle Sisters. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
